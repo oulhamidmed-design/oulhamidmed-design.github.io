@@ -128,3 +128,10 @@ details summary{cursor:pointer;font-weight:600;color:var(--green);min-height:32p
   .pulses{display:none}
   .project{transition:none}
 }
+
+/* bouton de langue */
+.lang{flex:none;min-width:48px;min-height:44px;padding:0 12px;border-radius:8px;border:2px solid rgb(255 255 255/.5);background:transparent;color:#fff;font:700 15px "Red Hat Text",sans-serif;cursor:pointer}
+.lang:hover{border-color:#fff;background:rgb(255 255 255/.1)}
+.lang:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.project .chips{padding-left:0}
+.nav nav{scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}

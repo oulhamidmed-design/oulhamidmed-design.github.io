@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohammed Oulhamid</title>
-<meta name="claude:search" content="Portfolio personnel d'un développeur en IA et Machine Learning, avec ses projets LLM, RAG, agents IA et Deep Learning. On y parcourt les projets, les compétences, le parcours, les certifications et les moyens de contact. Grand bandeau vert profond avec une illustration d'un pipeline d'agent IA. Aussi appelé site CV ou page de présentation pour recruteurs.">
+<meta name="claude:search" content="Portfolio personnel d'un développeur en IA et Machine Learning, avec ses projets LLM, RAG, agents IA et Deep Learning. On y parcourt les projets, les compétences, le parcours, les certifications et les moyens de contact. Disponible en français et en anglais grâce à un bouton de langue. Grand bandeau vert profond avec une illustration d'un pipeline d'agent IA. Aussi appelé site CV ou page de présentation pour recruteurs.">
 <meta name="description" content="Mohammed Oulhamid — Développeur IA & Machine Learning. LLM, RAG, agents IA, Deep Learning. Recherche une alternance à Paris.">
 <link rel="icon" href="assets/photo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,12 +17,13 @@
 <header class="nav band">
   <a class="logo" href="#top">M. Oulhamid</a>
   <nav class="scroll">
-    <a href="#projets">Projets</a>
-    <a href="#experience">Expérience</a>
-    <a href="#competences">Compétences</a>
-    <a href="#parcours">Parcours</a>
+    <a href="#projets" data-t="nav_proj">Projets</a>
+    <a href="#experience" data-t="nav_exp">Expérience</a>
+    <a href="#competences" data-t="nav_skills">Compétences</a>
+    <a href="#parcours" data-t="nav_path">Parcours</a>
     <a href="#contact">Contact</a>
   </nav>
+  <button class="lang" id="lang" type="button" aria-label="Read this site in English">EN</button>
 </header>
 
 <section class="hero band" id="top">
@@ -34,13 +35,13 @@
     <p class="pitch" id="accroche"></p>
     <p class="meta" id="rythme"></p>
     <div class="cta">
-      <a class="btn primary" href="#projets">Voir mes projets</a>
+      <a class="btn primary" href="#projets" data-t="see_proj">Voir mes projets</a>
       <a class="btn" id="cv-btn" href="#" target="_blank" rel="noopener">CV (Français)</a>
       <a class="btn" id="cv-en-btn" href="#" target="_blank" rel="noopener" lang="en">CV (English)</a>
     </div>
   </div>
 
-  <figure class="art" aria-label="Illustration : pipeline d'un agent IA RAG">
+  <figure class="art" id="art" aria-label="Illustration : pipeline d'un agent IA RAG">
     <svg viewBox="0 0 520 440" role="img">
       <defs>
         <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
@@ -113,7 +114,7 @@
         <path d="M2 14 v54 c0 8 64 8 64 0 v-54" fill="#cfe3dd"/>
         <ellipse cx="34" cy="14" rx="32" ry="10" fill="#fff"/>
         <path d="M2 34 c0 8 64 8 64 0 M2 52 c0 8 64 8 64 0" fill="none" stroke="#0b5c4f" stroke-width="2"/>
-        <text x="34" y="106" class="lbl">Base vectorielle</text>
+        <text x="34" y="106" class="lbl" data-t="svg_db">Base vectorielle</text>
       </g>
       <!-- Answer bubble -->
       <g transform="translate(214 330)">
@@ -124,29 +125,29 @@
         <rect x="20" y="43" width="80" height="5" rx="2.5" fill="#9bb8b0"/>
         <path d="M140 38 l6 6 l12 -14" fill="none" stroke="#1d9b6c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
-      <text x="300" y="432" class="lbl">Réponse vérifiée</text>
+      <text x="300" y="432" class="lbl" data-t="svg_ans">Réponse vérifiée</text>
     </svg>
   </figure>
 </section>
 
 <section class="band" id="projets">
   <div class="wrap">
-    <h2>Projets</h2>
-    <p class="lead">Des systèmes d'IA construits de bout en bout, du modèle jusqu'au déploiement.</p>
+    <h2 data-t="nav_proj">Projets</h2>
+    <p class="lead" data-t="proj_lead">Des systèmes d'IA construits de bout en bout, du modèle jusqu'au déploiement.</p>
     <div class="projects" id="projects"></div>
   </div>
 </section>
 
 <section class="band tint" id="experience">
   <div class="wrap">
-    <h2>Expérience</h2>
+    <h2 data-t="nav_exp">Expérience</h2>
     <div id="experiences"></div>
   </div>
 </section>
 
 <section class="band" id="competences">
   <div class="wrap">
-    <h2>Compétences</h2>
+    <h2 data-t="nav_skills">Compétences</h2>
     <div class="skills" id="skills"></div>
   </div>
 </section>
@@ -154,15 +155,15 @@
 <section class="band tint" id="parcours">
   <div class="wrap two">
     <div>
-      <h2>Formation</h2>
+      <h2 data-t="edu">Formation</h2>
       <ol class="timeline" id="formation"></ol>
     </div>
     <div>
       <h2>Certifications</h2>
       <ul class="certs" id="certs"></ul>
-      <h3>Langues</h3>
+      <h3 data-t="langs">Langues</h3>
       <p id="langues"></p>
-      <h3>Centres d'intérêt</h3>
+      <h3 data-t="interests">Centres d'intérêt</h3>
       <ul class="plain" id="interets"></ul>
     </div>
   </div>
@@ -170,7 +171,7 @@
 
 <section class="band contact" id="contact">
   <div class="wrap">
-    <h2>Travaillons ensemble</h2>
+    <h2 data-t="work">Travaillons ensemble</h2>
     <p class="lead" id="contact-lead"></p>
     <div class="links" id="links"></div>
   </div>
@@ -178,10 +179,11 @@
 
 <footer class="band foot">
   <p>© <span id="year"></span> Mohammed Oulhamid</p>
-  <a href="#top">Haut de page ↑</a>
+  <a href="#top" data-t="top">Haut de page ↑</a>
 </footer>
 
 <script src="data.js"></script>
+<script src="data.en.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

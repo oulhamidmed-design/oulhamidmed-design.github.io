@@ -1,5 +1,26 @@
 {
-  const P = window.PORTFOLIO;
+  const FR = window.PORTFOLIO;
+  const EN = window.PORTFOLIO_EN;
+  const UI = {
+    fr: {
+      nav_proj: "Projets", nav_exp: "Expérience", nav_skills: "Compétences", nav_path: "Parcours",
+      see_proj: "Voir mes projets", proj_lead: "Des systèmes d'IA construits de bout en bout, du modèle jusqu'au déploiement.",
+      edu: "Formation", langs: "Langues", interests: "Centres d'intérêt", work: "Travaillons ensemble", top: "Haut de page ↑",
+      svg_db: "Base vectorielle", svg_ans: "Réponse vérifiée", art: "Illustration : pipeline d'un agent IA RAG",
+      done: "Ce que j'ai réalisé", demo: "Démo", rhythm: "Rythme :", write: "Écrivez-moi :", photo: "Photo de",
+      preview: "Aperçu du projet", switch: "EN", switch_label: "Read this site in English",
+      desc: "Développeur IA & Machine Learning. LLM, RAG, agents IA, Deep Learning. Recherche une alternance à Paris."
+    },
+    en: {
+      nav_proj: "Projects", nav_exp: "Experience", nav_skills: "Skills", nav_path: "Background",
+      see_proj: "See my projects", proj_lead: "AI systems built end to end, from the model to deployment.",
+      edu: "Education", langs: "Languages", interests: "Interests", work: "Let's work together", top: "Back to top ↑",
+      svg_db: "Vector database", svg_ans: "Verified answer", art: "Illustration: pipeline of a RAG AI agent",
+      done: "What I built", demo: "Demo", rhythm: "Schedule:", write: "Email me:", photo: "Photo of",
+      preview: "Project preview", switch: "FR", switch_label: "Voir le site en français",
+      desc: "AI & Machine Learning Developer. LLMs, RAG, AI agents, deep learning. Looking for a work-study position in Paris."
+    }
+  };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = id => document.getElementById(id);
   const chips = list => `<ul class="chips">${list.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
@@ -12,24 +33,36 @@
   };
   const link = (href, icon, label) => `<a class="link" href="${esc(href)}" target="_blank" rel="noopener">${icons[icon]}${esc(label)}</a>`;
 
+  const render = lang => {
+  const P = lang === "en" && EN ? { ...EN, contact: FR.contact } : FR;
+  const T = UI[lang];
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T[el.dataset.t]; });
+  $("art").setAttribute("aria-label", T.art);
+  document.querySelector(".photo").alt = `${T.photo} ${P.nom}`;
+  document.querySelector('meta[name="description"]').content = `${P.nom} — ${T.desc}`;
+  $("lang").textContent = T.switch;
+  $("lang").setAttribute("aria-label", T.switch_label);
+  $("lang").lang = lang === "en" ? "fr" : "en";
+
   // En-tête
   $("nom").textContent = P.nom;
   $("titre").textContent = P.titre;
   $("accroche").textContent = P.accroche;
   $("statut").textContent = P.statut;
-  $("rythme").textContent = `${P.actuellement} · Rythme : ${P.rythme}`;
+  $("rythme").textContent = `${P.actuellement} · ${T.rhythm} ${P.rythme}`;
   $("cv-btn").href = P.contact.cv;
   $("cv-en-btn").href = P.contact.cv_en;
 
   // Projets
   $("projects").innerHTML = P.projets.map(p => `
     <article class="project">
-      ${p.image ? `<img src="${esc(p.image)}" alt="Aperçu du projet ${esc(p.titre)}" loading="lazy">` : ""}
+      ${p.image ? `<img src="${esc(p.image)}" alt="${esc(T.preview)} ${esc(p.titre)}" loading="lazy">` : ""}
       <h3>${esc(p.titre)}</h3>
       <p>${esc(p.resume)}</p>
       ${chips(p.stack || [])}
-      ${p.points?.length ? `<details><summary>Ce que j'ai réalisé</summary><ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
-      ${p.github || p.demo ? `<div class="links">${p.github ? link(p.github, "github", "Code") : ""}${p.demo ? link(p.demo, "link", "Démo") : ""}</div>` : ""}
+      ${p.points?.length ? `<details><summary>${esc(T.done)}</summary><ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
+      ${p.github || p.demo ? `<div class="links">${p.github ? link(p.github, "github", "Code") : ""}${p.demo ? link(p.demo, "link", T.demo) : ""}</div>` : ""}
     </article>`).join("");
 
   // Expérience
@@ -52,10 +85,27 @@
 
   // Contact
   const c = P.contact;
-  $("contact-lead").textContent = `${P.statut} (${P.rythme}). Écrivez-moi : ${c.email}`;
+  $("contact-lead").textContent = `${P.statut} (${P.rythme}). ${T.write} ${c.email}`;
   $("links").innerHTML =
     link("mailto:" + c.email, "mail", c.email) + link(c.linkedin, "linkedin", "LinkedIn") +
     link(c.github, "github", "GitHub") + link(c.cv, "doc", "CV (Français)") + link(c.cv_en, "doc", "CV (English)");
 
   $("year").textContent = new Date().getFullYear();
+  };
+
+  // Langue : ?lang=en dans l'adresse, sinon le dernier choix, sinon la langue du navigateur
+  const store = { get() { try { return localStorage.getItem("lang"); } catch { return null; } },
+                  set(v) { try { localStorage.setItem("lang", v); } catch {} } };
+  const pick = v => (v === "en" || v === "fr" ? v : null);
+  let lang = pick(new URLSearchParams(location.search).get("lang")) || pick(store.get()) ||
+             ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
+  render(lang);
+  $("lang").addEventListener("click", () => {
+    lang = lang === "fr" ? "en" : "fr";
+    store.set(lang);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    render(lang);
+  });
 }
