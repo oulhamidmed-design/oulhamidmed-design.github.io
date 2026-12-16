@@ -135,3 +135,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--green);min-height:32p
 .lang:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .project .chips{padding-left:0}
 .nav nav{scrollbar-width:none}.nav nav::-webkit-scrollbar{display:none}
+.lang{display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-color:var(--gold);color:var(--gold)}
+.lang:hover{background:var(--gold);color:#062e27}
+.lang svg{width:18px;height:18px;flex:none}
+@media(max-width:600px){.lang{padding:0 10px}}
