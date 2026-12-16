@@ -19,7 +19,8 @@ window.PORTFOLIO = {
     email: "oulhamid.med@gmail.com",
     linkedin: "https://www.linkedin.com/in/mohammed-oulhamid-3a3150315/",
     github: "https://github.com/oulhamidmed-design",
-    cv: "assets/CV_Mohammed_Oulhamid.pdf"
+    cv: "assets/CV_Mohammed_Oulhamid.pdf",
+    cv_en: "assets/CV_Mohammed_Oulhamid_EN.pdf"
   },
 
   projets: [

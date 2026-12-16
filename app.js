@@ -19,6 +19,7 @@
   $("statut").textContent = P.statut;
   $("rythme").textContent = `${P.actuellement} · Rythme : ${P.rythme}`;
   $("cv-btn").href = P.contact.cv;
+  $("cv-en-btn").href = P.contact.cv_en;
 
   // Projets
   $("projects").innerHTML = P.projets.map(p => `
@@ -54,7 +55,7 @@
   $("contact-lead").textContent = `${P.statut} (${P.rythme}). Écrivez-moi : ${c.email}`;
   $("links").innerHTML =
     link("mailto:" + c.email, "mail", c.email) + link(c.linkedin, "linkedin", "LinkedIn") +
-    link(c.github, "github", "GitHub") + link(c.cv, "doc", "Mon CV (PDF)");
+    link(c.github, "github", "GitHub") + link(c.cv, "doc", "CV (Français)") + link(c.cv_en, "doc", "CV (English)");
 
   $("year").textContent = new Date().getFullYear();
 }
