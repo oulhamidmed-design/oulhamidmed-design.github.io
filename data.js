@@ -17,7 +17,7 @@ window.PORTFOLIO = {
 
   contact: {
     email: "oulhamid.med@gmail.com",
-    linkedin: "https://www.linkedin.com/in/mohammed-oulhamid",
+    linkedin: "https://www.linkedin.com/in/mohammed-oulhamid-3a3150315/",
     github: "https://github.com/oulhamidmed-design",
     cv: "assets/CV_Mohammed_Oulhamid.pdf"
   },
