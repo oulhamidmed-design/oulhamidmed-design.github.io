@@ -27,46 +27,49 @@ window.PORTFOLIO = {
     {
       titre: "Assistant RAG métier avec agent IA",
       resume:
-        "Un assistant qui répond aux questions des employés à partir des documents internes, de façon fiable et traçable.",
-      stack: ["LangChain", "LangGraph", "LangSmith", "Llama", "FastAPI", "Docker", "Kubernetes (GKE)"],
+        "Un assistant interne qui répond aux questions des employés à partir des documents de l'entreprise, cite ses sources et dit « je ne sais pas » plutôt que d'inventer.",
+      stack: ["LangGraph", "LangChain", "Llama 3.2", "Ollama", "Chroma", "FastAPI", "LangSmith", "Docker", "Kubernetes (GKE)"],
       points: [
-        "Fine-tuning de Llama (LoRA/QLoRA) sur des paires question/réponse métier, servi avec Ollama",
-        "Pipeline RAG : chargement, découpage, embeddings, base vectorielle, retriever",
-        "Agent LangGraph : reformulation, recherche, évaluation de la pertinence, nouvelle recherche ou génération, vérification",
-        "Traçage et évaluation avec LangSmith : modèle de base comparé au modèle fine-tuné",
-        "API FastAPI (chat, ingestion, streaming) conteneurisée avec Docker et déployée sur GKE"
+        "Pipeline RAG : ingestion PDF/Markdown, découpage, embeddings nomic-embed-text, indexation dans Chroma",
+        "Agent LangGraph auto-correctif : recherche, tri des extraits, reformulation si rien n'est pertinent, génération puis vérification de la réponse",
+        "Contrôle anti-hallucination : chaque chiffre de la réponse doit figurer dans les extraits, sinon régénération ou réponse honnête",
+        "Fine-tuning de Llama (LoRA/QLoRA, PEFT) au style attendu : français, concis, sources citées",
+        "LLM en local via Ollama : aucune donnée interne envoyée à un fournisseur externe",
+        "API FastAPI (chat JSON ou streaming SSE, ingestion), traçage LangSmith, CI/CD GitHub Actions vers GKE"
       ],
-      github: "",
+      github: "https://github.com/oulhamidmed-design/rag-agent-assistant",
       demo: "",
       image: ""
     },
     {
       titre: "Automatisation du recrutement par IA",
       resume:
-        "Un workflow qui trie les candidatures automatiquement, de la réception du CV jusqu'à la réponse envoyée au candidat.",
-      stack: ["n8n", "Python", "FastAPI", "LLM", "PostgreSQL", "Docker"],
+        "Un workflow de bout en bout qui trie les candidatures, de la réception du CV à la réponse au candidat, sans laisser l'IA refuser seule un candidat.",
+      stack: ["n8n", "Python", "FastAPI", "PydanticAI", "Ollama (Llama 3.2)", "PostgreSQL", "Docker Compose"],
       points: [
-        "Workflow n8n de bout en bout, de la réception du CV à la réponse au candidat",
-        "Extraction des compétences, expériences, formation et langues via une API FastAPI",
-        "Analyse du profil par un LLM et score de correspondance avec l'offre d'emploi",
-        "Stockage dans PostgreSQL et e-mail de réponse automatique"
+        "Workflow n8n : réception du CV (PDF, DOCX, TXT) par webhook jusqu'aux e-mails candidat et recruteur",
+        "Extraction du texte et profil structuré par LLM avec PydanticAI : compétences, expériences, formation, langues",
+        "Score hybride (règles + avis du LLM) face à l'offre et proposition de décision, validée par un humain",
+        "LLM local : les CV, données personnelles, ne quittent pas l'infrastructure",
+        "Stockage PostgreSQL, classement des candidats par offre, stack complète lancée avec Docker Compose"
       ],
-      github: "",
+      github: "https://github.com/oulhamidmed-design/ai-recruitment-automation",
       demo: "",
       image: ""
     },
     {
       titre: "Détection de motifs cutanés par imagerie thermique",
       resume:
-        "Un modèle de Deep Learning qui repère des motifs cutanés atypiques sur des images thermiques, avec une classification rapide et mesurable.",
-      stack: ["Python", "OpenCV", "Deep Learning", "Computer Vision", "AWS"],
+        "Un CNN qui classe des thermogrammes de la peau en 4 motifs (normal, zone chaude, zone froide, asymétrie) et montre avec Grad-CAM où il a regardé. Outil d'aide au tri, pas de diagnostic.",
+      stack: ["Python", "PyTorch", "OpenCV", "Grad-CAM", "FastAPI", "AWS SageMaker"],
       points: [
-        "Prétraitement et analyse d'images thermiques de la peau avec OpenCV",
-        "Entraînement d'un modèle de classification sur des images annotées",
-        "Entraînement et évaluation dans un environnement cloud AWS",
-        "Évaluation avec Accuracy, Precision, Recall et F1-score"
+        "Générateur de 2 400 thermogrammes annotés réalistes (PNG 16 bits radiométriques, anomalies dès 0,6 °C)",
+        "Prétraitement OpenCV : filtre bilatéral, segmentation de la peau, écart à la médiane, carte d'asymétrie gauche/droite",
+        "CNN PyTorch (294 k paramètres) entraîné sur AWS SageMaker (GPU T4, instances spot)",
+        "Test sur 360 images : 95,8 % d'accuracy, F1 macro 0,959, aucune fausse alerte, analyse des erreurs",
+        "API FastAPI /predict : classe, probabilités et carte Grad-CAM"
       ],
-      github: "",
+      github: "https://github.com/oulhamidmed-design/thermal-skin-pattern-detection",
       demo: "",
       image: ""
     }
