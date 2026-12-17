@@ -8,7 +8,9 @@
       edu: "Formation", langs: "Langues", interests: "Centres d'intérêt", work: "Travaillons ensemble", top: "Haut de page ↑",
       svg_db: "Base vectorielle", svg_ans: "Réponse vérifiée", art: "Illustration : pipeline d'un agent IA RAG",
       done: "Ce que j'ai réalisé", demo: "Démo", rhythm: "Rythme :", write: "Écrivez-moi :", photo: "Photo de",
-      preview: "Aperçu du projet", switch: "English", switch_label: "Read this site in English",
+      preview: "Aperçu du projet", how: "Comment ça marche", c_pb: "Le problème", c_steps: "Le pipeline, étape par étape",
+      c_res: "Résultats mesurés", c_choix: "Choix techniques et ce que les tests ont changé", c_lim: "Limites et pistes",
+      close: "Fermer", code: "Voir le code sur GitHub", switch: "English", switch_label: "Read this site in English",
       desc: "Développeur IA & Machine Learning. LLM, RAG, agents IA, Deep Learning. Recherche un stage (dès maintenant) ou une alternance (dès janvier 2027), partout en France."
     },
     en: {
@@ -17,7 +19,9 @@
       edu: "Education", langs: "Languages", interests: "Interests", work: "Let's work together", top: "Back to top ↑",
       svg_db: "Vector database", svg_ans: "Verified answer", art: "Illustration: pipeline of a RAG AI agent",
       done: "What I built", demo: "Demo", rhythm: "Schedule:", write: "Email me:", photo: "Photo of",
-      preview: "Project preview", switch: "Français", switch_label: "Voir le site en français",
+      preview: "Project preview", how: "How it works", c_pb: "The problem", c_steps: "The pipeline, step by step",
+      c_res: "Measured results", c_choix: "Technical choices and what testing changed", c_lim: "Limitations and next steps",
+      close: "Close", code: "See the code on GitHub", switch: "Français", switch_label: "Voir le site en français",
       desc: "AI & Machine Learning Developer. LLMs, RAG, AI agents, deep learning. Looking for an internship (now) or a work-study position (from January 2027), anywhere in France."
     }
   };
@@ -34,9 +38,56 @@
   };
   const link = (href, icon, label) => `<a class="link" href="${esc(href)}" target="_blank" rel="noopener">${icons[icon]}${esc(label)}</a>`;
 
+  // Fiche « Comment ça marche »
+  const list = xs => `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  const caseHTML = (p, T) => {
+    const c = p.cas;
+    return `
+    <div class="case-head">
+      <h2 id="case-title">${esc(p.titre)}</h2>
+      <button class="case-close" type="button" aria-label="${esc(T.close)}">×</button>
+    </div>
+    ${chips(p.stack || [])}
+    <h3>${esc(T.c_pb)}</h3><p>${esc(c.probleme)}</p>
+    <h3>${esc(T.c_steps)}</h3>
+    <ol class="steps">${c.etapes.map(s => `<li><strong>${esc(s.t)}</strong><span>${esc(s.d)}</span></li>`).join("")}</ol>
+    <h3>${esc(T.c_res)}</h3>
+    <p class="ctx">${esc(c.contexte)}</p>
+    <div class="stats">${c.resultats.map(r => `<div><b>${esc(r.v)}</b><span>${esc(r.l)}</span></div>`).join("")}</div>
+    ${c.image ? `<figure><img src="${esc(c.image)}" alt="${esc(c.legende)}" loading="lazy"><figcaption>${esc(c.legende)}</figcaption></figure>` : ""}
+    <h3>${esc(T.c_choix)}</h3>${list(c.choix)}
+    <h3>${esc(T.c_lim)}</h3>${list(c.limites)}
+    ${p.github ? `<div class="links">${link(p.github, "github", T.code)}</div>` : ""}`;
+  };
+  const dlg = document.createElement("dialog");
+  dlg.className = "case";
+  dlg.setAttribute("aria-labelledby", "case-title");
+  document.body.append(dlg);
+  let current = null, P = null, T = null;
+  const openCase = (id, push = true) => {
+    const p = P.projets.find(x => x.cas?.id === id);
+    if (!p) return;
+    current = id;
+    dlg.innerHTML = caseHTML(p, T);
+    if (!dlg.open) dlg.showModal();
+    dlg.scrollTop = 0;
+    if (push) history.replaceState(null, "", "#" + id);
+  };
+  dlg.addEventListener("click", e => {
+    if (e.target === dlg || e.target.closest(".case-close")) dlg.close();
+  });
+  dlg.addEventListener("close", () => {
+    current = null;
+    history.replaceState(null, "", location.pathname + location.search + "#projets");
+  });
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-case]");
+    if (b) openCase(b.dataset.case);
+  });
+
   const render = lang => {
-  const P = lang === "en" && EN ? { ...EN, contact: FR.contact } : FR;
-  const T = UI[lang];
+  P = lang === "en" && EN ? { ...EN, contact: FR.contact } : FR;
+  T = UI[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-t]").forEach(el => { el.textContent = T[el.dataset.t]; });
   $("art").setAttribute("aria-label", T.art);
@@ -63,7 +114,7 @@
       <p>${esc(p.resume)}</p>
       ${chips(p.stack || [])}
       ${p.points?.length ? `<details><summary>${esc(T.done)}</summary><ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""}
-      ${p.github || p.demo ? `<div class="links">${p.github ? link(p.github, "github", "Code") : ""}${p.demo ? link(p.demo, "link", T.demo) : ""}</div>` : ""}
+      ${p.cas || p.github || p.demo ? `<div class="links">${p.cas ? `<button class="link how" type="button" data-case="${esc(p.cas.id)}">${esc(T.how)} →</button>` : ""}${p.github ? link(p.github, "github", "Code") : ""}${p.demo ? link(p.demo, "link", T.demo) : ""}</div>` : ""}
     </article>`).join("");
 
   // Expérience
@@ -92,6 +143,7 @@
     link(c.github, "github", "GitHub") + link(c.cv, "doc", "CV (Français)") + link(c.cv_en, "doc", "CV (English)");
 
   $("year").textContent = new Date().getFullYear();
+  if (current) openCase(current, false);
   };
 
   // Langue : ?lang=en dans l'adresse, sinon le dernier choix, sinon la langue du navigateur
@@ -101,6 +153,8 @@
   let lang = pick(new URLSearchParams(location.search).get("lang")) || pick(store.get()) ||
              ((navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en");
   render(lang);
+  const fromHash = location.hash.slice(1);
+  if (fromHash) openCase(fromHash, false);
   $("lang").addEventListener("click", () => {
     lang = lang === "fr" ? "en" : "fr";
     store.set(lang);
