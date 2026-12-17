@@ -9,7 +9,7 @@
       svg_db: "Base vectorielle", svg_ans: "Réponse vérifiée", art: "Illustration : pipeline d'un agent IA RAG",
       done: "Ce que j'ai réalisé", demo: "Démo", rhythm: "Rythme :", write: "Écrivez-moi :", photo: "Photo de",
       preview: "Aperçu du projet", switch: "English", switch_label: "Read this site in English",
-      desc: "Développeur IA & Machine Learning. LLM, RAG, agents IA, Deep Learning. Recherche une alternance à Paris."
+      desc: "Développeur IA & Machine Learning. LLM, RAG, agents IA, Deep Learning. Recherche un stage (dès maintenant) ou une alternance (dès janvier 2027), partout en France."
     },
     en: {
       nav_proj: "Projects", nav_exp: "Experience", nav_skills: "Skills", nav_path: "Background",
@@ -18,7 +18,7 @@
       svg_db: "Vector database", svg_ans: "Verified answer", art: "Illustration: pipeline of a RAG AI agent",
       done: "What I built", demo: "Demo", rhythm: "Schedule:", write: "Email me:", photo: "Photo of",
       preview: "Project preview", switch: "Français", switch_label: "Voir le site en français",
-      desc: "AI & Machine Learning Developer. LLMs, RAG, AI agents, deep learning. Looking for a work-study position in Paris."
+      desc: "AI & Machine Learning Developer. LLMs, RAG, AI agents, deep learning. Looking for an internship (now) or a work-study position (from January 2027), anywhere in France."
     }
   };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

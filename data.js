@@ -11,7 +11,7 @@ window.PORTFOLIO = {
   titre: "Développeur IA & Machine Learning",
   accroche:
     "Je conçois des solutions d'IA concrètes : fine-tuning et déploiement local de LLM, assistants RAG, agents IA et modèles de Deep Learning.",
-  statut: "Recherche une alternance à Paris",
+  statut: "Stage dès maintenant · alternance dès janvier 2027 · toute la France",
   rythme: "2 semaines en entreprise · 1 semaine en cours",
   actuellement: "Actuellement en alternance à Nice — Bachelor Data & IA, HETIC",
 

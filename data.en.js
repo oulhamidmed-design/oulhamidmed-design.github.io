@@ -10,7 +10,7 @@ window.PORTFOLIO_EN = {
   titre: "AI & Machine Learning Developer",
   accroche:
     "I build practical AI solutions: fine-tuning and local deployment of LLMs, RAG assistants, AI agents and deep learning models.",
-  statut: "Looking for a work-study position in Paris",
+  statut: "Internship now · work-study from January 2027 · anywhere in France",
   rythme: "2 weeks at the company · 1 week at school",
   actuellement: "Currently in a work-study position in Nice — Bachelor in Data & AI, HETIC",
 
